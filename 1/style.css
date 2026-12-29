@@ -69,3 +69,18 @@ a:hover,a:focus-visible {color:#dc3955}
  main{grid-template:repeat(5,minmax(0,1fr)) / repeat(3,minmax(0,1fr))}
 }
 h2 small{display:block;font-size:.6em;letter-spacing:-.02em;margin-top:.2em}
+
+.vote {
+  padding:.55em 1em;
+  font-size:clamp(14px,min(2vw,3.2vh),32px);
+  line-height:1.2;
+  color:black;
+  background:#ff7585;
+  text-decoration:none;
+}
+.vote:hover,.vote:focus-visible {background:black;color:white}
+@media (orientation:portrait) {
+  header div {grid-column:2/4}
+  strong {grid-area:1/3}
+  .vote {grid-area:1/4/3/5;font-size:4vw;padding:.8em .75em}
+}

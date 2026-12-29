@@ -34,3 +34,13 @@ for (const [title, author, url] of games) {
   card.append(heading, credit);
   main.append(card);
 }
+
+// 1월 3일 23:59까지 노출합니다. 응답 마감은 Google 설문지에서 별도로 설정합니다.
+const vote = document.querySelector('.vote');
+const closeAt = Date.parse('2027-01-04T00:00:00+09:00');
+function updateVote() {
+  const remaining = closeAt - Date.now();
+  if (remaining <= 0) vote.remove();
+  else setTimeout(updateVote, Math.min(remaining, 86400000));
+}
+updateVote();
